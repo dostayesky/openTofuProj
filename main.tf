@@ -113,7 +113,7 @@ resource "aws_security_group" "app_public" {
 # EC2 (App) – private interface (talks to RDS)
 resource "aws_security_group" "app_private" {
   name        = "app-private-sg"
-  description = "App private NIC – outbound to DB"
+  description = "App private NIC - outbound to DB"
   vpc_id      = aws_vpc.main.id
 
   egress {
@@ -288,6 +288,7 @@ resource "aws_db_instance" "wordpress_db" {
 resource "aws_instance" "wordpress" {
   ami           = var.ami_id
   instance_type = "t2.micro"
+  user_data_replace_on_change  = true
 
   iam_instance_profile = aws_iam_instance_profile.wordpress_profile.name
 
